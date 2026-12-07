@@ -1,3 +1,4 @@
+import "./App.css";
 import Header from "./pages/header";
 import Hero from "./pages/hero";
 import Skills from "./pages/skills";
@@ -11,8 +12,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-         <Skills />
         <Projects />
+        <Skills />
         <Contact />
       </main>
       <Footer />
