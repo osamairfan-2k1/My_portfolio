@@ -1,60 +1,29 @@
-
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaReact,
-  FaPhp,
-  FaLock,
-  FaDatabase,
-  FaGitAlt,
-  FaGithub,
-  FaGraduationCap,
-  FaLaptopCode,
-  FaServer,
-  FaTools,
-} from "react-icons/fa";
-
-import { SiTailwindcss, SiMysql, SiVite } from "react-icons/si";
-import { MdApi } from "react-icons/md";
+import { FiCode, FiDatabase, FiGitBranch, FiGrid, FiServer } from "react-icons/fi";
 
 const categories = [
   {
-    title: "Frontend",
-    CategoryIcon: FaLaptopCode,
-    skills: [
-      { name: "HTML5", Icon: FaHtml5 },
-      { name: "CSS3", Icon: FaCss3Alt },
-      { name: "JavaScript", Icon: FaJs },
-      { name: "React", Icon: FaReact },
-      { name: "Tailwind CSS", Icon: SiTailwindcss },
-    ],
+    title: "Frontend interfaces",
+    Icon: FiCode,
+    description: "Responsive layouts, reusable components, and interactive forms.",
+    technologies: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
   },
   {
-    title: "Backend",
-    CategoryIcon: FaServer,
-    skills: [
-      { name: "PHP", Icon: FaPhp },
-      { name: "REST APIs", Icon: MdApi },
-      { name: "JWT Authentication", Icon: FaLock },
-    ],
+    title: "Backend & authentication",
+    Icon: FiServer,
+    description: "REST endpoints, login flows, and protected application pages.",
+    technologies: ["PHP", "REST APIs", "JWT"],
   },
   {
-    title: "Database",
-    CategoryIcon: FaDatabase,
-    skills: [
-      { name: "MySQL", Icon: SiMysql },
-      { name: "SQL", Icon: FaDatabase },
-    ],
+    title: "Databases",
+    Icon: FiDatabase,
+    description: "Product catalogs, stock updates, and sales reporting.",
+    technologies: ["MySQL", "SQL"],
   },
   {
-    title: "Development Tools",
-    CategoryIcon: FaTools,
-    skills: [
-      { name: "Git", Icon: FaGitAlt },
-      { name: "GitHub", Icon: FaGithub },
-      { name: "Vite", Icon: SiVite },
-    ],
+    title: "Development workflow",
+    Icon: FiGitBranch,
+    description: "Version control, source hosting, and frontend builds.",
+    technologies: ["Git", "GitHub", "Vite"],
   },
 ];
 
@@ -62,22 +31,21 @@ export default function Skills() {
   return (
     <section id="skills" className="section skills-section">
       <div className="container">
-        <h2 className="section-title">Skills &amp; education</h2>
+        <h2 className="section-title">Technical skills</h2>
         <div className="skills-grid">
-          {categories.map(({ title, CategoryIcon, skills }) => (
+          {categories.map(({ title, Icon, description, technologies }) => (
             <article className="skill-card" key={title}>
-              <h3><CategoryIcon aria-hidden="true" /> {title}</h3>
-              <ul className="tags">
-                {skills.map(({ name, Icon }) => (
-                  <li key={name}><Icon aria-hidden="true" /> {name}</li>
-                ))}
+              <h3><Icon aria-hidden="true" /> {title}</h3>
+              <p>{description}</p>
+              <ul className="tags" aria-label="Technologies">
+                {technologies.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
             </article>
           ))}
         </div>
         <div className="education">
           <div>
-            <h3><FaGraduationCap aria-hidden="true" /> Education</h3>
+            <h3><FiGrid aria-hidden="true" /> Education</h3>
             <p>Bachelor's in Software Engineering <span>&middot; FAST NUCES</span></p>
           </div>
           <span>2021&ndash;2025</span>
